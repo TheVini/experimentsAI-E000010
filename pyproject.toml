@@ -1,0 +1,16 @@
+[project]
+name = "e010-hopfield-attention"
+version = "0.1.0"
+description = "ExperimentsAI E000010: modern Hopfield retrieval layer vs softmax attention in a small transformer"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

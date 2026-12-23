@@ -1,0 +1,22 @@
+{
+  "title": "E000010: Modern Hopfield retrieval layer vs softmax attention in a small character-level transformer",
+  "upload_type": "dataset",
+  "description": "The update rule of a modern Hopfield network is one step of transformer attention, and the Hopfield layer additionally offers a learnable inverse temperature and iterated retrieval. In a 0.84M-parameter character-level transformer, under equal steps, equal tuning budget (12 trials) and 10 seeds, a learnable temperature or one extra retrieval iteration changes the test loss by −0.011 and −0.017 nats/char (95% CIs about ±0.03, inconclusive), and two extra iterations make it worse by 0.046 nats/char (95% CI 0.014 to 0.077) while tripling the attention cost. At this scale the Hopfield view brings no measurable benefit over standard attention. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "modern Hopfield network",
+    "Hopfield layer",
+    "iterated retrieval",
+    "softmax attention",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-20"
+}

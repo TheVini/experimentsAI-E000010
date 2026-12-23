@@ -1,0 +1,126 @@
+id: E000010
+title: Modern Hopfield retrieval layer vs softmax attention in a small character-level transformer
+slug: hopfield-attention
+status: concluded
+derived_from: null
+techniques:
+- modern Hopfield network
+- Hopfield layer
+- iterated retrieval
+- softmax attention
+references:
+- title: Ramsauer et al. Hopfield Networks is All You Need (arXiv:2008.02217)
+  url: https://arxiv.org/abs/2008.02217
+  reason: attention = Hopfield update; Hopfield layer
+- title: A Probabilistic Interpretation of Transformers (arXiv:2205.01080)
+  url: https://arxiv.org/abs/2205.01080
+  reason: critique of the Hopfield view
+- title: arXiv:2502.05164 (one-step retrieval / in-context denoising; claims not verified)
+  url: https://arxiv.org/abs/2502.05164
+  reason: surfaced in search
+- title: On the Expressive Power of Modern Hopfield Networks (arXiv:2412.05562)
+  url: https://arxiv.org/abs/2412.05562
+  reason: theory; not read
+- title: arXiv:2604.03190 (iterated attention; claims not verified)
+  url: https://arxiv.org/abs/2604.03190
+  reason: surfaced in search
+- title: Karpathy. char-rnn, Tiny Shakespeare
+  url: https://github.com/karpathy/char-rnn
+  reason: dataset
+pros:
+- 'Learnable beta and one extra retrieval step: no detectable difference from attention (inconclusive vs 0.02 margin)'
+cons:
+- 'Two extra retrieval iterations: +0.046 nats/char worse than attention at 3x attention compute'
+- No benefit from iterated retrieval in next-character prediction
+potential_benefits: Evidence that attention-as-Hopfield-update brings no gain for small autoregressive language models
+fields:
+- language model architecture
+- associative memory
+conclusion: Learnable-beta and 1 extra retrieval step are indistinguishable from standard attention; 2 extra iterations are
+  0.046 nats/char worse
+concluded_on: '2026-12-20'
+hypothesis:
+  h1: Mean test loss of Hopfield layers (1, 2, 3 update steps, learnable beta) each differs from standard attention by >=
+    0.02 nats/char (two-sided).
+  h0: '|difference| >= 0.02 nats rejected only if TOST (alpha 0.05, margin 0.02 nats) shows equivalence.'
+  preregistered_on: 2026-12-20
+findings:
+- id: F-027
+  kind: 'null'
+  statement: 'Hopfield layer with learnable beta (1 step) vs standard attention, 0.84M char-level GPT: Δ = −0.011 nats/char
+    (95% CI [−0.040, +0.019], n = 10 seeds per arm, d = −0.35, Holm p = 0.49, TOST ±0.02 p = 0.26); one extra retrieval iteration
+    (2 steps): Δ = −0.017 (CI [−0.046, +0.013], Holm p = 0.49): inconclusive.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-028
+  kind: negative
+  statement: 'Hopfield layer with 3 steps vs standard attention: Δ = +0.046 nats/char (95% CI [+0.014, +0.077], d = +1.38,
+    Holm p = 0.021), at 3x the attention compute.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-20'
+    N: 0.5
+    E: 3.5
+    R: 2.5
+    trl: 3
+    A: 1.5
+    C: 3.0
+    justification:
+      N: Attention = Hopfield update is the premise; small-LM test of learnable beta and iteration is a small re-test. 2 web
+        queries, abstract-level.
+      E: '10 seeds per arm. Hopfield retrieval with learnable beta differs from standard attention by -0.011 nats/char (CI -0.040 to +0.019, d = -0.35, Holm p = 0.49) and one extra step by -0.017 (Holm p = 0.49); equivalence within 0.02 is not shown (TOST p = 0.26), so both are inconclusive. Three steps are worse by +0.046 (d = 1.38, Holm p = 0.021), at 3x the attention compute. One confirmed effect of three comparisons, one baseline outlier seed and a tuning-proxy mismatch for the iterated arms; scored 3.5 at conclusion.'
+      R: Code, uv.lock, public dataset, logs; not run from a fresh clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: 'Advice: keep standard attention at this scale.'
+      C: Associative-memory views of attention are active, with modest practical impact.
+    search_queries:
+    - Hopfield Networks is All You Need Hopfield layer vs standard attention comparison small transformer replication
+    - modern Hopfield network iterated retrieval update vs single-step softmax attention language modeling benefit
+  last_commit:
+    date: '2026-12-22'
+    N: 0.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 3.0
+    justification:
+      N: Attention = Hopfield update is the premise; small-LM test of learnable beta and iteration is a small re-test. 2 web
+        queries, abstract-level.
+      E: 'Rescored 2026-12-22: E re-applied from the rubric (equivalence shown scores 3; 10 seeds with d >= 1.2 and p < 0.001
+        on one data set scores 4). Value at conclusion was 3.5 (10 seeds, tight design; 2 of 3 comparisons inconclusive, one
+        baseline outlier seed, tuning proxy mismatch for iterated arms.)'
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 2.5 (Code, uv.lock, public dataset, logs;
+        not run from a fresh clone, not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept.'
+      A: 'Advice: keep standard attention at this scale.'
+      C: Associative-memory views of attention are active, with modest practical impact.
+    search_queries:
+    - Hopfield Networks is All You Need Hopfield layer vs standard attention comparison small transformer replication
+    - modern Hopfield network iterated retrieval update vs single-step softmax attention language modeling benefit
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- modern Hopfield network
+- Hopfield layer
+- iterated retrieval
+- softmax attention
+- negative results
+- reproducibility
+abstract: The update rule of a modern Hopfield network is one step of transformer attention, and the Hopfield layer additionally
+  offers a learnable inverse temperature and iterated retrieval. In a 0.84M-parameter character-level transformer, under equal
+  steps, equal tuning budget (12 trials) and 10 seeds, a learnable temperature or one extra retrieval iteration changes the
+  test loss by −0.011 and −0.017 nats/char (95% CIs about ±0.03, inconclusive), and two extra iterations make it worse by
+  0.046 nats/char (95% CI 0.014 to 0.077) while tripling the attention cost. At this scale the Hopfield view brings no measurable
+  benefit over standard attention.

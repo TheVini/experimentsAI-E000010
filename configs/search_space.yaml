@@ -1,0 +1,20 @@
+# Equal tuning budget: 12 random-search trials per arm, 3 hyperparameters (identical for all arms), shared sampler seed.
+sampler_seed: 20261219
+n_trials: 12
+steps_tune: 750
+steps_final: 1500
+tune_seed: 1000
+batch_size: 64
+context: 128
+warmup_frac: 0.05
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+space:
+  attn: {lr: [1.0e-4, 1.0e-2], wd: [1.0e-3, 3.0e-1], beta2: [0.9, 0.999]}
+  hop1: {lr: [1.0e-4, 1.0e-2], wd: [1.0e-3, 3.0e-1], beta2: [0.9, 0.999]}
+  hop2: {lr: [1.0e-4, 1.0e-2], wd: [1.0e-3, 3.0e-1], beta2: [0.9, 0.999]}
+  hop3: {lr: [1.0e-4, 1.0e-2], wd: [1.0e-3, 3.0e-1], beta2: [0.9, 0.999]}
+arms:
+  attn: "standard causal softmax attention, fixed scale 1/sqrt(head_dim) (baseline)"
+  hop1: "Hopfield layer, 1 update step: attention with a learnable inverse temperature per head (init 1/sqrt(head_dim))"
+  hop2: "Hopfield layer, 2 update steps (one extra retrieval iteration in key space)"
+  hop3: "Hopfield layer, 3 update steps (two extra retrieval iterations)"
