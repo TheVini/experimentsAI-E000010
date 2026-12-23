@@ -9,7 +9,8 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-20"
 license: CC-BY-4.0
-# PLACEHOLDER: add `repository-code:` and `doi:` once the public repository and a Zenodo record exist.
+repository-code: "https://github.com/TheVini/experimentsAI-E000010"
+doi: "10.5281/zenodo.25572982"
 abstract: "The update rule of a modern Hopfield network is one step of transformer attention, and the Hopfield layer additionally offers a learnable inverse temperature and iterated retrieval. In a 0.84M-parameter character-level transformer, under equal steps, equal tuning budget (12 trials) and 10 seeds, a learnable temperature or one extra retrieval iteration changes the test loss by −0.011 and −0.017 nats/char (95% CIs about ±0.03, inconclusive), and two extra iterations make it worse by 0.046 nats/char (95% CI 0.014 to 0.077) while tripling the attention cost. At this scale the Hopfield view brings no measurable benefit over standard attention."
 keywords:
   - "modern Hopfield network"

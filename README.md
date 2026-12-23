@@ -16,7 +16,7 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | language model architecture, associative memory |
 | Relevance at conclusion | 2.03 |
 | Relevance at last commit | 1.98 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25572982](https://doi.org/10.5281/zenodo.25572982) (all versions); v1.0.0: [10.5281/zenodo.25572983](https://doi.org/10.5281/zenodo.25572983) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
