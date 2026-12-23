@@ -6,11 +6,18 @@ authors:
   - family-names: "Gomes de Barros"
     given-names: "Vinicius"
     orcid: "https://orcid.org/0009-0008-5124-9603"
+doi: "10.5281/zenodo.25572982"
 version: "1.0.0"
 date-released: "2026-12-20"
 license: CC-BY-4.0
 repository-code: "https://github.com/TheVini/experimentsAI-E000010"
-doi: "10.5281/zenodo.25572982"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/Vigomba/experimentsAI-E000010"
+    description: "Hugging Face dataset with the raw results of this experiment"
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
 abstract: "The update rule of a modern Hopfield network is one step of transformer attention, and the Hopfield layer additionally offers a learnable inverse temperature and iterated retrieval. In a 0.84M-parameter character-level transformer, under equal steps, equal tuning budget (12 trials) and 10 seeds, a learnable temperature or one extra retrieval iteration changes the test loss by −0.011 and −0.017 nats/char (95% CIs about ±0.03, inconclusive), and two extra iterations make it worse by 0.046 nats/char (95% CI 0.014 to 0.077) while tripling the attention cost. At this scale the Hopfield view brings no measurable benefit over standard attention."
 keywords:
   - "modern Hopfield network"
